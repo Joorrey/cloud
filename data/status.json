@@ -1,0 +1,19 @@
+{
+  "mode": "snapshot",
+  "data_end": "2026-12-10",
+  "start": "2023-12-08",
+  "end": "2026-12-10",
+  "universe": 5117,
+  "zt_days_total": 48533,
+  "last_update": null,
+  "last_result": "尚未更新（当前为 2026-12-10 收盘快照）；启动服务后将自动联网补齐新交易日",
+  "next_update": null,
+  "updating": false,
+  "cli_available": true,
+  "data_source": null,
+  "akshare_installed": null,
+  "probe_date": null,
+  "board7_end": "2026-12-10",
+  "meta_end": "2026-12-10",
+  "history": []
+}
