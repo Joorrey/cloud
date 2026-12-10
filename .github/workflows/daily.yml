@@ -1,0 +1,46 @@
+name: 每日收盘后自动更新行情数据
+
+on:
+  schedule:
+    # UTC 10:30 = 北京时间 18:30，周一至周五（交易日由脚本内日历复核）
+    - cron: '30 10 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 安装可选主源
+        run: pip install -r requirements.txt || echo "akshare 安装失败，将自动使用零依赖腾讯源"
+
+      - name: 拉取最新收盘快照并判定涨停
+        # 取不到数据（休市 / 接口异常）时不报错，保持原数据不变
+        run: python update.py || echo "本次无新增交易日或行情源不可用，保持原数据"
+
+      - name: 重算七板梯队
+        run: python rebuild_board7.py || echo "梯队沿用上次结果"
+
+      - name: 生成前端数据包
+        run: python make_bundle.py
+
+      - name: 提交更新
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "数据无变化，跳过提交"
+          else
+            git commit -m "data: 自动更新 $(date -u +%F)"
+            git push
+          fi
