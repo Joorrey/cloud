@@ -1,0 +1,18 @@
+{
+  "host": "0.0.0.0",
+  "port": 8777,
+  "auto_update": false,
+  "update_time": "18:30",
+  "open_browser": false,
+  "source": "auto",
+  "tencent_batch": 400,
+  "tencent_workers": 8,
+  "request_timeout": 30,
+  "board7_refresh_days": 7,
+  "meta_refresh_days": 7,
+  "auto_install_akshare": false,
+  "_host说明": "0.0.0.0 = 允许手机连同一 WiFi 访问；只想在电脑用改成 127.0.0.1",
+  "_手机版说明": "手机浏览器打开 http://电脑IP:8777/m 自动进入移动版；电脑打开 127.0.0.1:8777/ 是 PC 版，/pc 强制电脑版",
+  "_source说明": "auto=akshare新浪全市场(主) → 腾讯行情批量(备,零安装) → 本地CSV(兜底)",
+  "_依赖说明": "腾讯源纯Python标准库即可运行；akshare为可选增强(pip install akshare)，不装也能每天自动更新；二维码由内置模块生成，零依赖"
+}
